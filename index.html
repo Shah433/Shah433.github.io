@@ -137,6 +137,10 @@
     border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 20px;
   }
   .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 4px rgba(47, 191, 113, .2); }
+  .banner { margin: 40px 0 0; position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .banner img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
+  .banner figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; color: #fff; font-size: 14px; font-weight: 600;
+    background: linear-gradient(transparent, rgba(10, 14, 24, .7)); }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 44px 0 0; }
   @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
@@ -189,6 +193,7 @@
   .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
   .tag { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
   .card .more { font-size: 14px; font-weight: 600; }
+  .more-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
   /* lightbox */
   .lightbox { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 24px; background: rgba(8, 10, 16, .86); cursor: zoom-out; }
@@ -314,6 +319,10 @@
       </div>
     </div>
 
+    <!-- Optional wide photo for the About page: assets/img/about-banner.jpg (about 1600 x 700 px). Hidden if not added. -->
+    <figure class="banner"><img src="assets/img/about-banner.jpg" alt="Shah Faisal at the hyperspectral imaging system" onerror="this.parentNode.remove()">
+      <figcaption>At the hyperspectral imaging lab, University of Waikato</figcaption></figure>
+
     <div class="stats">
       <div class="stat"><b class="grad-text">7</b><span>peer-reviewed publications</span></div>
       <div class="stat"><b class="grad-text">2</b><span>public hyperspectral datasets</span></div>
@@ -335,7 +344,7 @@
       <p class="lead">
         My research investigates how machine learning and deep learning methods can give reliable predictions from proximal
         near-infrared hyperspectral images when ground truth is available only at object level, or is sparse or incomplete.
-        I work with line-scan hyperspectral cameras under controlled lighting conditions, with white and dark reference calibration.
+        I work with push-broom (line-scan) hyperspectral cameras under controlled lighting conditions, with white and dark reference calibration.
       </p>
     </div>
 
@@ -354,7 +363,7 @@
     <!-- In the lab: put photos in assets/img/lab/ with these names. Any photo you don't add is hidden automatically. -->
     <h4 id="lab-head">In the lab</h4>
     <div class="gallery">
-      <figure><img src="assets/img/lab/system1.jpg" alt="Hyperspectral imaging system" onerror="this.parentNode.remove()"><figcaption>Specim FX17e line-scan imaging setup</figcaption></figure>
+      <figure><img src="assets/img/lab/system1.jpg" alt="Hyperspectral imaging system" onerror="this.parentNode.remove()"><figcaption>Specim FX17e push-broom imaging setup</figcaption></figure>
       <figure><img src="assets/img/lab/system2.jpg" alt="Hyperspectral imaging system" onerror="this.parentNode.remove()"><figcaption>Resonon Pika imaging system</figcaption></figure>
       <figure><img src="assets/img/lab/lab1.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Scanning samples under controlled lighting</figcaption></figure>
       <figure><img src="assets/img/lab/lab2.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Calibration with white and dark references</figcaption></figure>
@@ -394,7 +403,7 @@
           <p>Pixel-level detection of epicuticular wax loss on Masena blueberries to evaluate post-harvest quality, using NIR hyperspectral imaging and an attention-based U-Net trained with sparse annotations.</p>
           <p class="result">Public dataset released (BB-HSI); method paper under review.</p>
           <div class="tags"><span class="tag">Food quality</span><span class="tag">Segmentation</span><span class="tag">Sparse labels</span></div>
-          <a class="more" href="https://doi.org/10.1016/j.dib.2025.111946">Dataset paper →</a>
+          <div class="more-links"><a class="more" href="https://doi.org/10.1016/j.dib.2025.111946">Dataset paper →</a><a class="more" href="https://doi.org/10.7910/DVN/ENJYTC">Dataset →</a></div>
         </div>
       </article>
 
@@ -405,7 +414,8 @@
           <p>Semantic segmentation of bryophytes, chlorolichens and cyanolichens from NIR hyperspectral images, comparing sparse and dense annotations for ecological monitoring.</p>
           <p class="result">Presented at IEEE ICSIMA 2026; public dataset released.</p>
           <div class="tags"><span class="tag">Ecology</span><span class="tag">Hybrid ViT</span><span class="tag">Sparse labels</span></div>
-          <a class="more" href="https://doi.org/10.17632/p6pjkjpvxw.1">Dataset →</a>
+          <!-- Paste the ICSIMA paper link (IEEE Xplore or DOI) between the quotes in href="" once it is online. The link stays hidden until then. -->
+          <div class="more-links"><a class="more" href="https://doi.org/10.1109/ICSIMA71086.2026.11767172">Paper →</a><a class="more" href="https://doi.org/10.17632/p6pjkjpvxw.1">Dataset →</a></div>
         </div>
       </article>
 
@@ -479,7 +489,7 @@
         <span class="venue">Data in Brief</span>, 2025. <a href="https://doi.org/10.1016/j.dib.2025.111946">[DOI]</a></li>
       <li><span class="me">S. Faisal</span> et al.,
         “<span class="title">Near-Infrared Hyperspectral Imaging and Deep Learning for Semantic Segmentation of Cryptogams With Sparse Annotations</span>,”
-        <span class="venue">IEEE ICSIMA</span>, Kuching, Malaysia, 2026.</li>
+        <span class="venue">IEEE ICSIMA</span>, Kuching, Malaysia, 2026. <a href="https://doi.org/10.1109/ICSIMA71086.2026.11767172">[DOI]</a></li>
       <li>S. Abeysekera, M. P.-L. Ooi, Y.-C. Kuang, <span class="me">S. Faisal</span>, Y. Thawdar, G. Holmes, D. Fletcher, and P. Reutemann,
         “<span class="title">Rethinking the Concept of Pixel Intensity Contrast From a Machine Learning Perspective</span>,”
         <span class="venue">IEEE Sensors Letters</span>, 2025. <a href="https://doi.org/10.1109/LSENS.2025.3627240">[DOI]</a></li>
@@ -625,6 +635,9 @@
   }
   window.addEventListener("hashchange", show);
   show();
+
+  // Hide optional links that have no address yet
+  document.querySelectorAll("a[data-optional]").forEach(a => { if (!a.getAttribute("href")) a.remove(); });
 
   // Camera spectral ranges on a 400–2100 nm scale
   const lo = 400, hi = 2100;
