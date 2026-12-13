@@ -211,6 +211,22 @@
   .me { font-weight: 800; }
   .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; white-space: nowrap; }
 
+  /* ---------- Lab gallery & talks ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .gallery:not(:has(figure)) { display: none; }
+  .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; cursor: zoom-in; transition: transform .3s; }
+  .gallery figure:hover img { transform: scale(1.04); }
+  .gallery figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); }
+  .talks { display: grid; gap: 12px; }
+  .talk { display: flex; gap: 18px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
+  .talk-img { flex: 0 0 180px; }
+  .talk-img img { width: 180px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; cursor: zoom-in; }
+  .talk .when { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .talk b { display: block; font-size: 15.5px; line-height: 1.45; margin: 2px 0 4px; }
+  .talk p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 640px) { .talk { flex-direction: column; align-items: stretch; } .talk-img, .talk-img img { width: 100%; flex-basis: auto; } }
+
   /* ---------- Experience timeline ---------- */
   .timeline { position: relative; margin-top: 8px; padding-left: 28px; }
   .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--spectrum); background-size: 100% 100%; }
@@ -302,7 +318,7 @@
       <div class="stat"><b class="grad-text">7</b><span>peer-reviewed publications</span></div>
       <div class="stat"><b class="grad-text">2</b><span>public hyperspectral datasets</span></div>
       <div class="stat"><b class="grad-text">4</b><span>hyperspectral camera systems</span></div>
-      <div class="stat"><b class="grad-text">3</b><span>international talks</span></div>
+      <div class="stat"><b class="grad-text">4</b><span>talks: 2 international, 2 national</span></div>
     </div>
     <div class="explore">
       <a href="#research"><i>→</i><b>Research</b><span>What I study and the imaging systems I use</span></a>
@@ -333,6 +349,17 @@
         <div class="cam" data-min="400" data-max="1000"><div><b>Resonon Pika XC2</b><small>400–1000 nm</small></div><div class="track"><div class="range"></div></div></div>
       </div>
       <div class="axis"><span>400</span><span>800</span><span>1200</span><span>1600</span><span>2100 nm</span></div>
+    </div>
+
+    <!-- In the lab: put photos in assets/img/lab/ with these names. Any photo you don't add is hidden automatically. -->
+    <h4 id="lab-head">In the lab</h4>
+    <div class="gallery">
+      <figure><img src="assets/img/lab/system1.jpg" alt="Hyperspectral imaging system" onerror="this.parentNode.remove()"><figcaption>Specim FX17e line-scan imaging setup</figcaption></figure>
+      <figure><img src="assets/img/lab/system2.jpg" alt="Hyperspectral imaging system" onerror="this.parentNode.remove()"><figcaption>Resonon Pika imaging system</figcaption></figure>
+      <figure><img src="assets/img/lab/lab1.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Scanning samples under controlled lighting</figcaption></figure>
+      <figure><img src="assets/img/lab/lab2.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Calibration with white and dark references</figcaption></figure>
+      <figure><img src="assets/img/lab/lab3.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Sample preparation</figcaption></figure>
+      <figure><img src="assets/img/lab/lab4.jpg" alt="Lab work" onerror="this.parentNode.remove()"><figcaption>Annotation in the HAPPy tool</figcaption></figure>
     </div>
 
     <h4>Research areas</h4>
@@ -481,12 +508,38 @@
         Mendeley Data, 2026. <a href="https://doi.org/10.17632/p6pjkjpvxw.1">[DOI]</a></li>
     </ol>
 
-    <h4>Talks</h4>
-    <ol class="pubs plain">
-      <li>“Near-Infrared Hyperspectral Imaging and Deep Learning for Semantic Segmentation of Cryptogams With Sparse Annotations,” IEEE ICSIMA 2026, Kuching, Malaysia, Jul 2026.</li>
-      <li>“Integration of Proximal Hyperspectral Imaging Technology and Deep Learning Methods for Intelligent Measurement,” IEEE I&amp;M Society NZ Chapter Workshop, University of Canterbury, Nov 2025.</li>
-      <li>“Identifying Biological Fluids Using Hyperspectral Near-Infrared Imaging and Machine Learning for Forensic Analysis,” IEEE I2MTC 2025, Chemnitz, Germany, May 2025.</li>
-    </ol>
+    <!-- Talk photos: put them in assets/img/talks/ with these names. Any photo you don't add is hidden automatically. -->
+    <h4>Talks: international</h4>
+    <div class="talks">
+      <div class="talk">
+        <div class="talk-img"><img src="assets/img/talks/icsima2026.jpg" alt="Presenting at IEEE ICSIMA 2026" onerror="this.parentNode.remove()"></div>
+        <div><div class="when">Jul 2026 · Kuching, Malaysia</div>
+          <b>“Near-Infrared Hyperspectral Imaging and Deep Learning for Semantic Segmentation of Cryptogams With Sparse Annotations”</b>
+          <p>IEEE 12th International Conference on Smart Instrumentation, Measurement and Applications (ICSIMA 2026)</p></div>
+      </div>
+      <div class="talk">
+        <div class="talk-img"><img src="assets/img/talks/i2mtc2025.jpg" alt="Presenting at IEEE I2MTC 2025" onerror="this.parentNode.remove()"></div>
+        <div><div class="when">May 2025 · Chemnitz, Germany</div>
+          <b>“Identifying Biological Fluids Using Hyperspectral Near-Infrared Imaging and Machine Learning for Forensic Analysis”</b>
+          <p>IEEE International Instrumentation and Measurement Technology Conference (I2MTC 2025)</p></div>
+      </div>
+    </div>
+
+    <h4>Talks: national</h4>
+    <div class="talks">
+      <div class="talk">
+        <div class="talk-img"><img src="assets/img/talks/imnz2026.jpg" alt="Presenting at the IEEE I&amp;M NZ Chapter Workshop 2026" onerror="this.parentNode.remove()"></div>
+        <div><div class="when">Nov 2026 · Wellington, New Zealand</div>
+          <b>“Vision-Based Measurement using Proximal Hyperspectral Imaging and Deep Learning”</b>
+          <p>IEEE I&amp;M Society NZ Chapter Workshop, Victoria University of Wellington, Kelburn Campus</p></div>
+      </div>
+      <div class="talk">
+        <div class="talk-img"><img src="assets/img/talks/imnz2025.jpg" alt="Presenting at the IEEE I&amp;M NZ Chapter Workshop 2025" onerror="this.parentNode.remove()"></div>
+        <div><div class="when">Nov 2025 · Christchurch, New Zealand</div>
+          <b>“Integration of Proximal Hyperspectral Imaging Technology and Deep Learning Methods for Intelligent Measurement”</b>
+          <p>IEEE I&amp;M Society NZ Chapter Workshop on Sensing, Measurement and Instrumentation, University of Canterbury</p></div>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== EXPERIENCE ===================== -->
@@ -590,7 +643,15 @@
       lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open");
     });
   });
+  document.querySelectorAll(".gallery img, .talk-img img").forEach(img => {
+    img.addEventListener("click", () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); });
+  });
   lb.addEventListener("click", () => lb.classList.remove("open"));
+  // Hide the "In the lab" heading until at least one lab photo is added
+  window.addEventListener("load", () => {
+    const g = document.querySelector(".gallery");
+    if (g && !g.querySelector("figure")) document.getElementById("lab-head").style.display = "none";
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 </script>
 </body>
